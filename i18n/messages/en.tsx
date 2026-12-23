@@ -15,42 +15,43 @@ export default {
     content: (
       <>
         <p>
-          <strong>ANITIME is a new animation festival in Tel Aviv,</strong>
+          <strong>ANITIME is an international animation festival in Tel Aviv,</strong>
           <br />
-          created by a team of young volunteers united by the idea of building a space where
-          animation becomes a bridge between cultures and people.
+          created by a team of young volunteers united by a shared vision of creating a space where animation becomes a universal language, bringing together people of different cultures, generations, and interests.
           <br />
           <br />
-          The festival will take place at the{' '}
-          <strong>ANU Museum of the Jewish People on November 20th at 17:00</strong>
+          Following its successful debut, ANITIME returns with an even richer and more diverse programme!
+          <br />
+          <strong>
+            ANITIME 2027 will take place on January 21 at 5:00 PM at ANU – Museum of the Jewish People in Tel Aviv.
+          </strong>
         </p>
         <AboutFestivalDecos />
       </>
     ),
   },
   inProgram: {
-    title: 'PROGRAM INCLUDES',
+    title: 'FESTIVAL PROGRAMME',
     content: (
       <>
         <ul>
           <li>
-            <strong>A competition of Israeli and international films</strong> (from student projects
-            to studio works)
+            Israeli and international competition programmes, ranging from student projects to productions by professional animation studios.
           </li>
           <li>
-            <strong>Meetings</strong> with directors
+            Meetings with directors and animation filmmakers.          </li>
+          <li>
+            Creative workshops for children and adults.
           </li>
           <li>
-            <strong>Workshops</strong> for children and adults
-          </li>
+            Talks by leading figures in the Israeli animation industry.          </li>
           <li>
-            <strong>Lectures</strong> by renowned animators
-          </li>
-          <li>
-            <strong>A market</strong> prepared by participants of <strong>The Walks</strong>{' '}
-            project.
+            A youth art market organised by participants of The Walks project.
           </li>
         </ul>
+        <p>
+          The festival is supported by the NADAV Foundation and UJA – Jewish Federation of New York.
+        </p>
         <ProgramShortDecos />
       </>
     ),
@@ -69,7 +70,7 @@ export default {
     schedule: 'SCHEDULE',
   },
   banner: {
-    time: '20 November 17:00',
+    time: '21 JANUARY 17:00',
     address: 'ANU MUSEUM OF THE JEWISH PEOPLE',
   },
   movies: {

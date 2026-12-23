@@ -20,14 +20,16 @@ const useLinks = (
   return (
     <div className={styles.root}>
       <div className={styles.firstLine}>
-        <a href={`/${locale}${baseUrl}movies`}>{messages.menu.films}</a>
-        <a onClick={onShowMoviesClick} className={styles.buyTickets}>
+        <a className={styles.disabled} aria-disabled="true">
+          {messages.menu.films}
+        </a>
+        {/* <a onClick={onShowMoviesClick} className={styles.buyTickets}>
           {locale === 'en'
             ? 'Find a film'
             : locale === 'he'
               ? 'תוכנית סרט'
               : 'Распределение фильмов'}
-        </a>
+        </a> */}
       </div>
 
       <div className={styles.secondLine}>
@@ -35,15 +37,17 @@ const useLinks = (
         <a onClick={onChangeLanguageClick} className={styles.globeLink}>
           <Globe className={styles.globe} />
         </a>
-        <a href="https://filmfreeway.com/anitime" target="_blank" rel="noopener noreferrer">
-          {messages.menu.submitYourFilm}
+        <a className={styles.disabled} aria-disabled="true">
+          {messages.menu.schedule}
         </a>
-        <a onClick={onShowScheduleClick}>{messages.menu.schedule}</a>
         <a href="#anitimeAbout">{messages.menu.aboutFestival}</a>
         {/* <a>{messages.menu.marketParticipants}</a> */}
         {/* <a>{messages.menu.team}</a> */}
         <a href="#anitimeSponsors">{messages.menu.ourSponsors}</a>
         <a href="#anitimeContacts">{messages.menu.contacts}</a>
+        <a href="https://filmfreeway.com/anitime" target="_blank" rel="noopener noreferrer">
+          {messages.menu.submitYourFilm}
+        </a>
       </div>
     </div>
   );
