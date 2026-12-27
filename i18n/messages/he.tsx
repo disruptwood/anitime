@@ -24,7 +24,7 @@ export default {
           <br />
           <br />
           <strong>
-            פסטיבל האנימציה ANITIME 2027 יתקיים ב־21 בינואר בשעה 17:00 באנו – מוזיאון העם היהודי בתל אביב.
+            פסטיבל האנימציה ANITIME 2027 יתקיים ב־21 בינואר בשעה 16:00 באנו – מוזיאון העם היהודי בתל אביב.
           </strong>
         </p>
         <AboutFestivalDecos rtl />
@@ -73,7 +73,7 @@ export default {
     schedule: 'תוכנית',
   },
   banner: {
-    time: '21 ינואר 17:00',
+    time: '21 ינואר 16:00',
     address: 'מוזיאון העם היהודי ANU',
   },
   movies: {

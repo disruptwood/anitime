@@ -23,7 +23,7 @@ export default {
           Following its successful debut, ANITIME returns with an even richer and more diverse programme!
           <br />
           <strong>
-            ANITIME 2027 will take place on January 21 at 5:00 PM at ANU – Museum of the Jewish People in Tel Aviv.
+            ANITIME 2027 will take place on January 21 at 4:00 PM at ANU – Museum of the Jewish People in Tel Aviv.
           </strong>
         </p>
         <AboutFestivalDecos />
@@ -70,7 +70,7 @@ export default {
     schedule: 'SCHEDULE',
   },
   banner: {
-    time: '21 JANUARY 17:00',
+    time: '21 JANUARY 16:00',
     address: 'ANU MUSEUM OF THE JEWISH PEOPLE',
   },
   movies: {
