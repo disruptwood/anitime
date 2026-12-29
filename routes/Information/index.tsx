@@ -34,7 +34,14 @@ const Information = ({ locale }: { locale: Locale }) => {
           {messages.aboutFestival.content}
         </div>
       </section>
-      {messages.inProgram.map((section) => (
+      {'content' in messages.inProgram ? (
+        <section>
+          <div className={styles.center}>
+            <h2>{messages.inProgram.title}</h2>
+            {messages.inProgram.content}
+          </div>
+        </section>
+      ) : messages.inProgram.map((section) => (
         <section key={section.id}>
           <div className={`${styles.center} ${styles.program}`}>
             <h2>{section.title}</h2>
@@ -48,8 +55,9 @@ const Information = ({ locale }: { locale: Locale }) => {
 
                 <div className={styles.eventDescription}>{event.description}</div>
                 <div className={styles.eventFooter}>
-                  <p className={styles.schedule}>{event.schedule}</p>
-
+                  {'schedule' in event && (
+                    <p className={styles.schedule}>{event.schedule}</p>
+                  )}
                   {singlePhotos[event.id] && (
                     <Image
                       unoptimized
