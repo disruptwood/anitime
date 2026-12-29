@@ -34,14 +34,7 @@ const Information = ({ locale }: { locale: Locale }) => {
           {messages.aboutFestival.content}
         </div>
       </section>
-      {'content' in messages.inProgram ? (
-        <section id="anitimeProgram">
-          <div className={styles.center}>
-            <h2>{messages.inProgram.title}</h2>
-            {messages.inProgram.content}
-          </div>
-        </section>
-     ) : messages.inProgram.map((section, index) => (
+      {messages.inProgram.map((section, index) => (
         <section
           key={section.id}
           id={
@@ -57,7 +50,10 @@ const Information = ({ locale }: { locale: Locale }) => {
 
             {section.events.map((event) => (
               <div key={event.id}>
-                <h3 className={styles.eventTitle}>
+                <h3
+                  className={styles.eventTitle}
+                  id={event.id === 'market' ? 'anitimeMarket' : undefined}
+                >
                   {event.title}
                   {'age' in event && <span className={styles.age}> {event.age}</span>}
                 </h3>

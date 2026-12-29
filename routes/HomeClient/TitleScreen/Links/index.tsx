@@ -18,73 +18,75 @@ const useLinks = (
 ) => {
   const messages = getMessages(locale);
     const labels = {
-      ru: {
-        lectures: 'Лекции и мастер-классы',
-        market: 'Участники маркета',
-        team: 'Команда',
-        program: 'Программа',
-        tickets: 'Купить билеты',
-        language: 'Выбрать язык',
-      },
-      en: {
-        lectures: 'Lectures and workshops',
-        market: 'Market participants',
-        team: 'Team',
-        program: 'Programme',
-        tickets: 'Buy tickets',
-        language: 'Choose language',
-      },
-      he: {
-        lectures: 'הרצאות וסדנאות',
-        market: 'משתתפי היריד',
-        team: 'הצוות',
-        program: 'תוכנית',
-        tickets: 'רכישת כרטיסים',
-        language: 'בחירת שפה',
-      },
-    }[locale];
+    ru: {
+      lectures: 'Лекции и мастер-классы',
+      market: 'Участники маркета',
+      team: 'Команда',
+      program: 'Программа',
+      tickets: 'Купить билеты',
+      language: 'Выбрать язык',
+    },
+    en: {
+      lectures: 'Lectures and workshops',
+      market: 'Market participants',
+      team: 'Team',
+      program: 'Programme',
+      tickets: 'Buy tickets',
+      language: 'Choose language',
+    },
+    he: {
+      lectures: 'הרצאות וסדנאות',
+      market: 'משתתפי היריד',
+      team: 'הצוות',
+      program: 'תוכנית',
+      tickets: 'רכישת כרטיסים',
+      language: 'בחירת שפה',
+    },
+  }[locale];
 
-    return (
-      <div className={styles.root}>
-        <div className={styles.secondLine}>
-          <button type="button" onClick={onShowScheduleClick}>
-            {messages.menu.schedule}
-          </button>
-
-          <button type="button" onClick={onShowMoviesClick}>
-            {messages.menu.films}
-          </button>
-
-          <a href={locale === 'ru' ? '#anitimeLectures' : '#anitimeProgram'}>
-            {labels.lectures}
-          </a>
-
-          <button type="button" disabled>{labels.market}</button>
-          <button type="button" disabled>{labels.team}</button>
-        </div>
-
-        <div className={styles.firstLine}>
-          <a href="#anitimeProgram">{labels.program}</a>
-          <a
-            className={styles.buyTickets}
-            href={messages.buyTicketsLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {labels.tickets}
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className={styles.globeLink}
-          onClick={onChangeLanguageClick}
-          aria-label={labels.language}
-        >
-          <Globe className={styles.globe} />
+  return (
+    <div className={styles.root}>
+      <div className={styles.secondLine}>
+        <button type="button" onClick={onShowScheduleClick}>
+          {messages.menu.schedule}
         </button>
+
+        <button type="button" onClick={onShowMoviesClick}>
+          {messages.menu.films}
+        </button>
+
+        <a href={locale === 'ru' ? '#anitimeLectures' : '#anitimeProgram'}>
+          {labels.lectures}
+        </a>
+
+        <a href={locale === 'ru' ? '#anitimeMarket' : '#anitimeProgram'}>
+          {labels.market}
+        </a>
+        <button type="button" disabled>{labels.team}</button>
       </div>
-    );
+
+      <div className={styles.firstLine}>
+        <a href="#anitimeProgram">{labels.program}</a>
+        <a
+          className={styles.buyTickets}
+          href={messages.buyTicketsLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {labels.tickets}
+        </a>
+      </div>
+
+      <button
+        type="button"
+        className={styles.globeLink}
+        onClick={onChangeLanguageClick}
+        aria-label={labels.language}
+      >
+        <Globe className={styles.globe} />
+      </button>
+    </div>
+  );
 };
 
 /**
@@ -171,9 +173,9 @@ const Links = ({
           baseUrl
         )}
       </div>
-      <div style={{ display: 'contents', visibility: isScheduleShown ? 'visible' : 'hidden' }}>
+      {isScheduleShown && (
         <Schedule onClose={() => setIsScheduleShown(false)} locale={locale} />
-      </div>
+      )}
       <div style={{ display: 'contents', visibility: isMoviesShown ? 'visible' : 'hidden' }}>
         <Movies onClose={() => setIsMoviesShown(false)} locale={locale} />
       </div>
