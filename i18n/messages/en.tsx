@@ -11,7 +11,7 @@ export default {
   buyTicketsLink: 'https://www.anumuseum.org.il/he/events/animation-films/',
   emailCopied: 'The email is copied',
   aboutFestival: {
-    title: 'ABOUT FESTIVAL',
+    title: 'ABOUT US',
     content: (
       <>
         <p>
