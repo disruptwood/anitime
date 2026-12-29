@@ -17,40 +17,74 @@ const useLinks = (
   baseUrl: string
 ) => {
   const messages = getMessages(locale);
-  return (
-    <div className={styles.root}>
-      <div className={styles.firstLine}>
-        <a className={styles.disabled} aria-disabled="true">
-          {messages.menu.films}
-        </a>
-        {/* <a onClick={onShowMoviesClick} className={styles.buyTickets}>
-          {locale === 'en'
-            ? 'Find a film'
-            : locale === 'he'
-              ? 'תוכנית סרט'
-              : 'Распределение фильмов'}
-        </a> */}
-      </div>
+    const labels = {
+      ru: {
+        lectures: 'Лекции и мастер-классы',
+        market: 'Участники маркета',
+        team: 'Команда',
+        program: 'Программа',
+        tickets: 'Купить билеты',
+        language: 'Выбрать язык',
+      },
+      en: {
+        lectures: 'Lectures and workshops',
+        market: 'Market participants',
+        team: 'Team',
+        program: 'Programme',
+        tickets: 'Buy tickets',
+        language: 'Choose language',
+      },
+      he: {
+        lectures: 'הרצאות וסדנאות',
+        market: 'משתתפי היריד',
+        team: 'הצוות',
+        program: 'תוכנית',
+        tickets: 'רכישת כרטיסים',
+        language: 'בחירת שפה',
+      },
+    }[locale];
 
-      <div className={styles.secondLine}>
-        {/* <a>{messages.menu.films}</a> */}
-        <a onClick={onChangeLanguageClick} className={styles.globeLink}>
+    return (
+      <div className={styles.root}>
+        <div className={styles.secondLine}>
+          <button type="button" onClick={onShowScheduleClick}>
+            {messages.menu.schedule}
+          </button>
+
+          <button type="button" onClick={onShowMoviesClick}>
+            {messages.menu.films}
+          </button>
+
+          <a href={locale === 'ru' ? '#anitimeLectures' : '#anitimeProgram'}>
+            {labels.lectures}
+          </a>
+
+          <button type="button" disabled>{labels.market}</button>
+          <button type="button" disabled>{labels.team}</button>
+        </div>
+
+        <div className={styles.firstLine}>
+          <a href="#anitimeProgram">{labels.program}</a>
+          <a
+            className={styles.buyTickets}
+            href={messages.buyTicketsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {labels.tickets}
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className={styles.globeLink}
+          onClick={onChangeLanguageClick}
+          aria-label={labels.language}
+        >
           <Globe className={styles.globe} />
-        </a>
-        <a className={styles.disabled} aria-disabled="true">
-          {messages.menu.schedule}
-        </a>
-        <a href="#anitimeAbout">{messages.menu.aboutFestival}</a>
-        {/* <a>{messages.menu.marketParticipants}</a> */}
-        {/* <a>{messages.menu.team}</a> */}
-        <a href="#anitimeSponsors">{messages.menu.ourSponsors}</a>
-        <a href="#anitimeContacts">{messages.menu.contacts}</a>
-        <a href="https://filmfreeway.com/anitime" target="_blank" rel="noopener noreferrer">
-          {messages.menu.submitYourFilm}
-        </a>
+        </button>
       </div>
-    </div>
-  );
+    );
 };
 
 /**

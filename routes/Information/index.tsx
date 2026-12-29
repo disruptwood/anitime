@@ -35,14 +35,23 @@ const Information = ({ locale }: { locale: Locale }) => {
         </div>
       </section>
       {'content' in messages.inProgram ? (
-        <section>
+        <section id="anitimeProgram">
           <div className={styles.center}>
             <h2>{messages.inProgram.title}</h2>
             {messages.inProgram.content}
           </div>
         </section>
-      ) : messages.inProgram.map((section) => (
-        <section key={section.id}>
+     ) : messages.inProgram.map((section, index) => (
+        <section
+          key={section.id}
+          id={
+            index === 0
+              ? 'anitimeProgram'
+              : section.id === 'lectures'
+                ? 'anitimeLectures'
+                : undefined
+          }
+        >
           <div className={`${styles.center} ${styles.program}`}>
             <h2>{section.title}</h2>
 

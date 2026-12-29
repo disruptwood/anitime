@@ -1,23 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 import styles from './index.module.css';
-import sponsors2564x928 from './sponsors/2564x928.webp';
-import sponsors1282x464 from './sponsors/1282x464.webp';
-import sponsors641x232 from './sponsors/641x232.webp';
+import sponsors from './sponsors/Group 2.png';
 
-const Sponsors = () => {
-  return (
-    <div className={styles.root}>
-      <img
-        src={sponsors1282x464.src}
-        srcSet={`
-          ${sponsors641x232.src} 641w,
-          ${sponsors1282x464.src} 1282w,
-          ${sponsors2564x928.src} 2564w
-        `}
-        alt="Sponsors"
-      />
-    </div>
-  );
-};
+const Sponsors = () => (
+  <div className={styles.root}>
+    <img
+      src={sponsors.src}
+      width={sponsors.width}
+      height={sponsors.height}
+      alt="ANU, Nadav Foundation, UJA Federation New York, Тыквенный латте, Wild Kids, Mania, Koah Ha-Ole"
+    />
+  </div>
+);
 
 export default Sponsors;
