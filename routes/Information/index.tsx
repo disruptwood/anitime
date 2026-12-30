@@ -3,11 +3,18 @@ import { decos } from './Deco';
 import Sponsors from './Sponsors';
 import styles from './index.module.css';
 import { getMessages, Locale } from '@/i18n/index';
+import Image from 'next/image';
 
-// import { ReactNode } from 'react';
-// const Group = (props: { children: ReactNode } & { [k: string]: any }) => (
-//   <>{props.children}</>
-// );
+const singlePhotos: Record<string, string> = {
+  animaVerite: '/images/program/anima verite.webp',
+  liveVoiceover: '/images/program/voice.webp',
+gard: '/images/program/dom.webm',
+};
+const doublePhotos: Record<string, string[]> = {
+  livewild: ['/images/program/sand1.webp', '/images/program/sand2.webp'],
+  market: ['/images/program/mar.webp', '/images/program/mar-2.webp', '/images/program/mar-3.webp'],
+  ani: ['/images/program/ani.webp', '/images/program/ani2.webp', '/images/program/ani3.webp'],
+};
 
 const Information = ({ locale }: { locale: Locale }) => {
   const messages = getMessages(locale);
@@ -27,12 +34,101 @@ const Information = ({ locale }: { locale: Locale }) => {
           {messages.aboutFestival.content}
         </div>
       </section>
-      <section>
-        <div className={styles.center}>
-          <h2>{messages.inProgram.title}</h2>
-          {messages.inProgram.content}
-        </div>
-      </section>
+      {messages.inProgram.map((section, index) => (
+        <section
+          key={section.id}
+          id={
+            index === 0
+              ? 'anitimeProgram'
+              : section.id === 'lectures'
+                ? 'anitimeLectures'
+                : undefined
+          }
+        >
+          <div className={`${styles.center} ${styles.program}`}>
+            <h2>{section.title}</h2>
+
+            {section.events.map((event) => (
+              <div key={event.id}>
+                <h3
+                  className={styles.eventTitle}
+                  id={event.id === 'market' ? 'anitimeMarket' : undefined}
+                >
+                  {event.title}
+                  {'age' in event && <span className={styles.age}> {event.age}</span>}
+                </h3>
+
+                <div className={styles.eventDescription}>{event.description}</div>
+                <div className={styles.eventFooter}>
+                  {'schedule' in event && (
+                    <p className={styles.schedule}>{event.schedule}</p>
+                  )}
+                  {singlePhotos[event.id] && (
+                    event.id === 'gard' ? (
+                      <video
+                        className={styles.lecturePhoto}
+                        style={{ aspectRatio: 'auto' }}
+                        src={singlePhotos[event.id]}
+                        aria-label={event.title}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : (
+                      <Image
+                        unoptimized
+                        className={styles.lecturePhoto}
+                        src={singlePhotos[event.id]}
+                        alt={event.title}
+                        width={600}
+                        height={640}
+                      />
+                    )
+                  )}
+                </div>
+                {doublePhotos[event.id] && (
+                  <div
+                    className={styles.photoRow}
+                    style={{
+                      gridTemplateColumns: `repeat(${doublePhotos[event.id].length}, minmax(0, 1fr))`,
+                    }}
+                  >
+                    {doublePhotos[event.id].map((src, index) => (
+                      <Image
+                        key={src}
+                        unoptimized
+                        src={src}
+                        alt={`${event.title} — ${index + 1}`}
+                        width={500}
+                        height={380}
+                      />
+                    ))}
+                  </div>
+                )}
+                {event.id === 'talKantor' && (
+                  <div className={styles.guestPhotos}>
+                    <Image
+                      unoptimized
+                      src="/images/program/TAL_KANTOR_ (1).webp"
+                      alt={event.title}
+                      width={600}
+                      height={580}
+                    />
+                    <Image
+                      unoptimized
+                      src="/images/program/Letter to a Pig_ (1).webp"
+                      alt="Letter to a Pig"
+                      width={1000}
+                      height={580}
+                    />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
       {/* <section>
         <div className={styles.center}>
           <h2>УЧАСТНИКИ МАРКЕТА</h2>

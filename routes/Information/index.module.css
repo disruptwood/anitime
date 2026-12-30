@@ -106,3 +106,105 @@
   font-weight: bold;
   transition: border-radius var(--animation-length);
 }
+
+.eventTitle {
+  text-decoration: underline;
+  text-decoration-color: #ffc20e;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.age,
+p.schedule {
+  color: #ffc20e;
+}
+.center.program > h2 {
+  font-size: calc(var(--font) * 1.6);
+  margin-top: calc(var(--font) * 1.2);
+  margin-bottom: calc(var(--font) * 0.6);
+}
+.guestPhotos {
+  display: grid;
+  grid-template-columns: 3fr 5fr;
+  gap: 5%;
+  margin-top: 1.5rem;
+}
+
+.guestPhotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.guestPhotos img:nth-child(2) {
+  aspect-ratio: 5 / 3;
+}
+
+@media (max-width: 600px) {
+  .guestPhotos {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+.eventFooter {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eventFooter > p.schedule {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.lecturePhoto {
+  width: 42%;
+  height: auto;
+  aspect-ratio: 15 / 16;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-inline-end: 7%;
+}
+
+@media (max-width: 600px) {
+  .eventFooter {
+    flex-direction: column;
+  }
+
+  .lecturePhoto {
+    width: 100%;
+    margin-inline-end: 0;
+  }
+}
+.program .eventDescription p {
+  margin-block: 0;
+  text-indent: 0.75em;
+}
+.photoRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: start;
+}
+
+.photoRow img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+  .photoRow {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+}

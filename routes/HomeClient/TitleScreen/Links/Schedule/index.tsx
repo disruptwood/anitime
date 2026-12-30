@@ -3,8 +3,8 @@
 import { FunctionComponent } from 'react';
 import { Locale } from '@/i18n';
 import styles from './index.module.css';
-import scheduleRu from './schedule-ru.webp';
-import scheduleHe from './schedule-he.webp';
+import scheduleRu from '@/public/program-ru.jpg';
+import scheduleHe from '@/public/program-he.jpg';
 import { Download, X } from 'lucide-react';
 import Image from 'next/image';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
@@ -14,8 +14,7 @@ interface ScheduleProps {
   onClose: () => void;
 }
 
-const scheduleRuPdf = './schedule-ru.pdf';
-const scheduleHePdf = './schedule-he.pdf';
+
 
 function isIOSWebKit() {
   return /AppleWebKit/.test(navigator.userAgent) && /Mobile\/\w+/.test(navigator.userAgent);
@@ -23,12 +22,11 @@ function isIOSWebKit() {
 
 const Schedule: FunctionComponent<ScheduleProps> = ({ locale, onClose }) => {
   const schedule = locale === 'ru' ? scheduleRu : scheduleHe;
-  const schedulePdf = locale === 'ru' ? scheduleRuPdf : scheduleHePdf;
   return (
     <>
       {/* stays fixed, not zoomed */}
       <X className={styles.closeIcon} onClick={onClose} />
-      <a href={schedulePdf} download={!isIOSWebKit()}>
+      <a href={schedule.src} download={!isIOSWebKit()}>
         <Download className={styles.downloadIcon} />
       </a>
 
@@ -66,8 +64,8 @@ const Schedule: FunctionComponent<ScheduleProps> = ({ locale, onClose }) => {
               <div
                 style={{
                   //   ['--aspect-ratio' as string]: scheduleRu.width / scheduleRu.height,
-                  height: `min(100vh, calc(${schedule.height / schedule.width} * 100vw))`,
-                  width: `min(100vw, calc(${schedule.width / schedule.height} * 100vh))`,
+                  height: `min(86vh, calc(${schedule.height / schedule.width} * 86vw))`,
+                  width: `min(86vw, calc(${schedule.width / schedule.height} * 86vh))`,
                   position: 'relative',
                   left: '50%',
                   top: '50%',
