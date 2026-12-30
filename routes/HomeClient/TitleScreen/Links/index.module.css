@@ -172,3 +172,22 @@
   padding: 0.8rem;
   font-size: 1.7rem;
 }
+
+@media (min-width: 48rem) {
+  .visible:not(.fixed) .root {
+    position: relative;
+  }
+
+  .visible:not(.fixed) .root::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 3%;
+    width: 9%;
+    aspect-ratio: 1.2;
+    transform: translate(-50%, -50%);
+    background: url('/images/header/21.png') center / contain no-repeat;
+    z-index: 3;
+    pointer-events: none;
+  }
+}

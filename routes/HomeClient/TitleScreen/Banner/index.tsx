@@ -1,27 +1,54 @@
-import banner2560x978 from './banner/2560x978.webp';
-import banner1560x1074 from './banner/1560x1074.webp';
-import banner640x600 from './banner/640x600.webp';
+import Image from 'next/image';
 import styles from './index.module.css';
 import { getMessages, Locale } from '@/i18n';
+
+const subtitles = {
+  ru: 'Международный фестиваль анимации',
+  en: 'International Animation Festival',
+  he: 'פסטיבל אנימציה בינלאומי',
+};
 
 const AnitimeBanner = ({ locale }: { locale: Locale }) => {
   const messages = getMessages(locale);
 
   return (
     <div className={styles.root}>
-      <picture>
-        <source media="(min-width: 75rem)" srcSet={banner2560x978.src} />
-        <source media="(min-width: 48rem)" srcSet={banner1560x1074.src} />
-        <img src={banner640x600.src} alt="Hero banner" />
-      </picture>
-      <h1>{messages.title}</h1>
-      <div className={styles.titleShadow}>{messages.title}</div>
-      <div className={styles.date}>{messages.banner.time}</div>
-      <div
-        className={styles.address}
-        style={locale === 'en' ? { transform: 'translateX(-2rem)' } : undefined}
-      >
-        {messages.banner.address}
+      <div className={styles.layout}>
+        <div className={styles.illustration}>
+          <Image
+            src="/images/header/hero.PNG"
+            alt=""
+            fill
+            unoptimized
+            className={styles.hero}
+          />
+        </div>
+
+        <div className={styles.info} dir={locale === 'he' ? 'rtl' : 'ltr'}>
+          <div className={styles.titleRow} dir="ltr">
+            <div className={styles.logos}>
+              <Image
+                src="/images/header/av_9.png"
+                alt="The Walks"
+                width={160}
+                height={160}
+                unoptimized
+              />
+              <Image
+                src="/images/header/чемодан.png"
+                alt="В чемодане"
+                width={160}
+                height={160}
+                unoptimized
+              />
+            </div>
+            <h1>{messages.title}</h1>
+          </div>
+
+          <div className={styles.subtitle}>{subtitles[locale]}</div>
+          <div className={styles.date}>{messages.banner.time}</div>
+          <div className={styles.address}>{messages.banner.address}</div>
+        </div>
       </div>
     </div>
   );

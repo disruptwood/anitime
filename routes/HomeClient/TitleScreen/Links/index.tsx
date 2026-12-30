@@ -38,7 +38,7 @@ const useLinks = (
       lectures: 'הרצאות וסדנאות',
       market: 'משתתפי היריד',
       team: 'הצוות',
-      program: 'תוכנית',
+      program: 'ֿלו״ז הפסטיבל',
       tickets: 'רכישת כרטיסים',
       language: 'בחירת שפה',
     },
@@ -55,13 +55,8 @@ const useLinks = (
           {messages.menu.films}
         </button>
 
-        <a href={locale === 'ru' ? '#anitimeLectures' : '#anitimeProgram'}>
-          {labels.lectures}
-        </a>
-
-        <a href={locale === 'ru' ? '#anitimeMarket' : '#anitimeProgram'}>
-          {labels.market}
-        </a>
+        <a href="#anitimeLectures">{labels.lectures}</a>
+        <a href="#anitimeMarket">{labels.market}</a>
         <button type="button" disabled>{labels.team}</button>
       </div>
 
@@ -164,7 +159,7 @@ const Links = ({
       <div className={`${styles.visible}${isFixed ? ` ${styles.fixed}` : ''}`}>
         {useLinks(locale, onShowScheduleClick, onChangeLanguageClick, onShowMoviesClick, baseUrl)}
       </div>
-      <div className={styles.plug} ref={plugRef}>
+      <div className={styles.plug} ref={plugRef} data-menu-fixed={isFixed}>
         {useLinks(
           locale,
           () => {},

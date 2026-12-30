@@ -6,14 +6,14 @@ import { getMessages, Locale } from '@/i18n/index';
 import Image from 'next/image';
 
 const singlePhotos: Record<string, string> = {
-  animaVerite: '/images/program/anima verite.jpeg',
-  liveVoiceover: '/images/program/voice.jpeg',
-  gard: '/images/program/dom.gif',
+  animaVerite: '/images/program/anima verite.webp',
+  liveVoiceover: '/images/program/voice.webp',
+gard: '/images/program/dom.webm',
 };
 const doublePhotos: Record<string, string[]> = {
-  livewild: ['/images/program/sand1.jpeg', '/images/program/sand2.jpeg'],
-  market: ['/images/program/mar.jpg', '/images/program/mar-2.jpg', '/images/program/mar-3.jpg'],
-  ani: ['/images/program/ani.jpeg', '/images/program/ani2.jpeg', '/images/program/ani3.jpeg'],
+  livewild: ['/images/program/sand1.webp', '/images/program/sand2.webp'],
+  market: ['/images/program/mar.webp', '/images/program/mar-2.webp', '/images/program/mar-3.webp'],
+  ani: ['/images/program/ani.webp', '/images/program/ani2.webp', '/images/program/ani3.webp'],
 };
 
 const Information = ({ locale }: { locale: Locale }) => {
@@ -64,15 +64,27 @@ const Information = ({ locale }: { locale: Locale }) => {
                     <p className={styles.schedule}>{event.schedule}</p>
                   )}
                   {singlePhotos[event.id] && (
-                    <Image
-                      unoptimized
-                      className={styles.lecturePhoto}
-                      style={event.id === 'gard' ? { aspectRatio: 'auto' } : undefined}
-                      src={singlePhotos[event.id]}
-                      alt={event.title}
-                      width={600}
-                      height={640}
-                    />
+                    event.id === 'gard' ? (
+                      <video
+                        className={styles.lecturePhoto}
+                        style={{ aspectRatio: 'auto' }}
+                        src={singlePhotos[event.id]}
+                        aria-label={event.title}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : (
+                      <Image
+                        unoptimized
+                        className={styles.lecturePhoto}
+                        src={singlePhotos[event.id]}
+                        alt={event.title}
+                        width={600}
+                        height={640}
+                      />
+                    )
                   )}
                 </div>
                 {doublePhotos[event.id] && (
@@ -98,14 +110,14 @@ const Information = ({ locale }: { locale: Locale }) => {
                   <div className={styles.guestPhotos}>
                     <Image
                       unoptimized
-                      src="/images/program/TAL_KANTOR_ (1).jpg"
+                      src="/images/program/TAL_KANTOR_ (1).webp"
                       alt={event.title}
                       width={600}
                       height={580}
                     />
                     <Image
                       unoptimized
-                      src="/images/program/Letter to a Pig_ (1).png"
+                      src="/images/program/Letter to a Pig_ (1).webp"
                       alt="Letter to a Pig"
                       width={1000}
                       height={580}

@@ -222,7 +222,7 @@ export default {
               </p>
             </>
           ),
-          schedule: '17:00–18:00 | Classroom 2',
+          schedule: '17:00–18:00 | Classroom 8',
         },
         {
           id: 'ezh',
@@ -312,7 +312,7 @@ export default {
               </p>
             </>
           ),
-          schedule: '18:00–19:00 | Classroom 3',
+          schedule: '18:00–19:00 | Classroom 8',
         },
         {
           id: 'gard',
@@ -329,7 +329,7 @@ export default {
               </p>
             </>
           ),
-          schedule: '17:00–18:00 and 18:00–19:00 | Classroom 1',
+          schedule: '17:00–18:00 and 18:00–19:00 | Classroom 7',
         },
       ],
     },
