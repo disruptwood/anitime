@@ -38,7 +38,7 @@ const useLinks = (
       lectures: 'הרצאות וסדנאות',
       market: 'משתתפי היריד',
       team: 'הצוות',
-      program: 'ֿלו״ז הפסטיבל',
+      program: 'תוכנית',
       tickets: 'רכישת כרטיסים',
       language: 'בחירת שפה',
     },
@@ -51,7 +51,7 @@ const useLinks = (
           {messages.menu.schedule}
         </button>
 
-        <button type="button" onClick={onShowMoviesClick}>
+        <button type="button" disabled onClick={onShowMoviesClick}>
           {messages.menu.films}
         </button>
 
