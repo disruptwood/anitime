@@ -43,7 +43,7 @@ export const israeli2027 = [
     "slug": "dark-pieces",
     "poster": "/images/movies/israeli-2027/dark-pieces.webp",
     "title": {
-      "ru": "Темный фрагменты",
+      "ru": "Тёмные фрагменты",
       "en": "Dark Pieces",
       "he": "חלקים אפלים"
     },
