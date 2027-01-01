@@ -96,6 +96,7 @@ function MoviesPage({
             : israeli2027.map((movie) => (
                 <MovieCard
                   key={movie.slug}
+                  competitionPart={movie.competitionPart}
                   imgSrc={movie.poster}
               titles={movie.title}
                   author={movie.author[locale]}
