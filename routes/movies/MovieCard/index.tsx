@@ -7,6 +7,7 @@ export default function MovieCard({
   imgSrc,
   title,
   duration,
+  competitionPart,
   author,
   synopsis,
   titles,
@@ -15,6 +16,7 @@ export default function MovieCard({
   imgSrc: string;
   title: string;
   duration: string;
+  competitionPart?: 1 | 2;
   author: string;
   synopsis: string;
   titles?: Record<Locale, string>;
@@ -56,6 +58,18 @@ export default function MovieCard({
           )}
           <strong dir="ltr">{duration}</strong>
           <br />
+          {competitionPart !== undefined && (
+            <>
+              <strong>
+                {{
+                  ru: `Категория: Израильский конкурс. Часть ${competitionPart}`,
+                  en: `Category: Israeli Competition. Part ${competitionPart}`,
+                  he: `קטגוריה: התחרות הישראלית. חלק ${competitionPart}`,
+                }[locale]}
+              </strong>
+              <br />
+            </>
+          )}
           <br />
           {synopsis}
           <br />
