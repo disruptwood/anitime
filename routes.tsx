@@ -35,7 +35,7 @@ import { Amatic_SC } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 
-const amaticSC = Amatic_SC({
+export const amaticSC = Amatic_SC({
   weight: ['400', '700'],
   subsets: ['latin', 'cyrillic', 'hebrew'],
 });
