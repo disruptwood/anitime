@@ -75,3 +75,57 @@
   padding-left: 0.3em;
   font-size: 1.4em;
 }
+
+.festivalCard {
+  box-sizing: border-box;
+  width: min(92%, 70rem);
+  padding: clamp(1rem, 2vw, 2rem);
+  gap: 1.5rem;
+  border-radius: clamp(1.5rem, 4vw, 3.125rem);
+}
+
+.festivalCard .img {
+  align-self: flex-start;
+  height: auto;
+  aspect-ratio: 5 / 7;
+}
+
+.festivalCard .right {
+  min-width: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.festivalCard .title {
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.2em;
+  margin: 0 0 0.6em;
+  padding: 0.55em 0.65em;
+  font-size: 1.7em;
+  font-weight: 700;
+  line-height: 1.1;
+  border-radius: 1.5rem;
+}
+
+.festivalCard .translation {
+  font-size: 0.58em;
+  font-weight: 400;
+}
+
+.festivalCard .info {
+  padding-inline: 0.3em;
+  font-size: 1.1em;
+  line-height: 1.25;
+}
+
+@media (min-width: 48rem) {
+  .festivalCard {
+    width: min(77%, 70rem);
+    gap: 1rem;
+  }
+
+  .festivalCard .img {
+    width: 47%;
+  }
+}

@@ -7,13 +7,12 @@ import Schedule from './Schedule';
 import { Globe } from 'lucide-react';
 import LanguageSwitch from './LanguageSwitch';
 import useUrlState from './useUrlState';
-import Movies from './Movies';
 
 const useLinks = (
   locale: Locale,
   onShowScheduleClick: () => void,
   onChangeLanguageClick: () => void,
-  onShowMoviesClick: () => void,
+
   baseUrl: string
 ) => {
   const messages = getMessages(locale);
@@ -51,9 +50,7 @@ const useLinks = (
           {messages.menu.schedule}
         </button>
 
-        <button type="button" disabled onClick={onShowMoviesClick}>
-          {messages.menu.films}
-        </button>
+        <a href={`/${locale}/movies/israeli`}>{messages.menu.films}</a>
 
         <a href="#anitimeLectures">{labels.lectures}</a>
         <a href="#anitimeMarket">{labels.market}</a>
@@ -136,12 +133,6 @@ const Links = ({
     () => 'shown'
   );
 
-  const [isMoviesShown, setIsMoviesShown] = useUrlState(
-    'movies-program',
-    false as const,
-    (value, toDefault) => (value === 'shown' ? (true as const) : toDefault()),
-    () => 'shown'
-  );
 
   const onChangeLanguageClick = useCallback(() => {
     setIsLanguageSwitchShown(true);
@@ -151,29 +142,17 @@ const Links = ({
     setIsScheduleShown(true);
   }, [setIsScheduleShown]);
 
-  const onShowMoviesClick = useCallback(() => {
-    setIsMoviesShown(true);
-  }, [setIsMoviesShown]);
   return (
     <>
       <div className={`${styles.visible}${isFixed ? ` ${styles.fixed}` : ''}`}>
-        {useLinks(locale, onShowScheduleClick, onChangeLanguageClick, onShowMoviesClick, baseUrl)}
+        {useLinks(locale, onShowScheduleClick, onChangeLanguageClick, baseUrl)}
       </div>
       <div className={styles.plug} ref={plugRef} data-menu-fixed={isFixed}>
-        {useLinks(
-          locale,
-          () => {},
-          () => {},
-          () => {},
-          baseUrl
-        )}
+        {useLinks(locale, () => {}, () => {}, baseUrl)}
       </div>
       {isScheduleShown && (
         <Schedule onClose={() => setIsScheduleShown(false)} locale={locale} />
       )}
-      <div style={{ display: 'contents', visibility: isMoviesShown ? 'visible' : 'hidden' }}>
-        <Movies onClose={() => setIsMoviesShown(false)} locale={locale} />
-      </div>
       {isLanguageSwitchShown ? (
         <LanguageSwitch locale={locale} onClose={() => setIsLanguageSwitchShown(false)} url="" />
       ) : null}
