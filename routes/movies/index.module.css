@@ -231,7 +231,7 @@
   cursor: not-allowed;
 }
 
-.programMenu .winners {
+.programMenu a[aria-current="page"] {
   background: var(--color-accent);
   color: var(--color-text-on-light);
 }
