@@ -57,7 +57,7 @@ const useLinks = (
 
         <a href="#anitimeLectures">{labels.lectures}</a>
         <a href="#anitimeMarket">{labels.market}</a>
-        <button type="button" disabled>{labels.team}</button>
+        <a href={`/${locale}/team`}>{labels.team}</a>
       </div>
 
       <div className={styles.firstLine}>
