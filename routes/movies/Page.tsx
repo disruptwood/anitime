@@ -10,7 +10,8 @@ import MovieCard from './MovieCard';
 import { movies } from './data/object';
 import locales from '@/locales';
 import { R } from '@/routes';
-import { Home } from 'lucide-react';
+
+import { israeli2027 } from './data/israeli2027';
 
 const israeliPath = 'israeli';
 const internationalPath = 'international';
@@ -25,18 +26,29 @@ function MoviesPage({
   baseUrl: string;
 }) {
   const messages = getMessages(locale);
-  let internationalHref: string;
-  let israeliHref: string;
-  if (category === 'international') {
-    internationalHref = './';
-    israeliHref = `./${israeliPath}`;
-  } else if (category === 'israeli') {
-    internationalHref = `./${internationalPath}`;
-    israeliHref = './';
-  } else {
-    internationalHref = `/${locale}${baseUrl}${internationalPath}`;
-    israeliHref = `/${locale}${baseUrl}${israeliPath}`;
-  }
+  const labels = {
+    ru: {
+      back: 'Назад',
+      stories: 'Большие маленькие истории',
+      winners: 'Победители прошлых лет',
+      israeli: 'Израильская программа',
+      international: 'Международная программа',
+    },
+    en: {
+      back: 'Back',
+      stories: 'Big Little Stories',
+      winners: 'Previous Winners',
+      israeli: 'Israeli Programme',
+      international: 'International Programme',
+    },
+    he: {
+      back: 'חזרה',
+      stories: 'סיפורים קטנים גדולים',
+      winners: 'זוכי השנים הקודמות',
+      israeli: 'התוכנית הישראלית',
+      international: 'התוכנית הבינלאומית',
+    },
+  }[locale];
   return (
     <div className={`${styles.root} ${designScheme.designScheme}`} id={baseUrl}>
       <div className={styles.decos}>
@@ -48,37 +60,51 @@ function MoviesPage({
         </picture>
       </div>
       <div className={styles.content}>
-        <div className={styles.banner}>
+        <header className={styles.banner}>
+          <a className={styles.back} href={`/${locale}`}>{labels.back}</a>
           <h1>{messages.movies.title}</h1>
-          <div className={styles.titleBg} />
-          <a href={`/${locale}`}>
-            <Home className={styles.homeButton} />
-          </a>
-        </div>
-        <div className={styles.menu}>
-          <a href={israeliHref} className={category === 'israeli' ? styles.active : undefined}>
-            {messages.movies.israeli}
-          </a>
-          <a
-            href={internationalHref}
-            className={category === 'international' ? styles.active : undefined}
-          >
-            {messages.movies.international}
-          </a>
-        </div>
+        </header>
+        <nav className={styles.programMenu} dir={locale === 'he' ? 'rtl' : 'ltr'}>
+          <div>
+            <a href={`/${locale}/movies/israeli`}
+              aria-current={category !== 'international' ? 'page' : undefined}>
+              {messages.movies.israeli}
+            </a>
+            <button type="button" disabled>{messages.movies.international}</button>
+          </div>
+          <div>
+            <button type="button" disabled>{labels.stories}</button>
+            <button type="button" className={styles.winners} disabled>{labels.winners}</button>
+          </div>
+        </nav>
+        <h2 className={styles.programBar}>
+          {category === 'international' ? labels.international : labels.israeli}
+        </h2>
         <div className={styles.movies}>
-          {(category ? movies[category] : movies.common).map((movie, i) => (
-            <MovieCard
-              imgSrc={movie.poster?.src}
-              author={movie.author[locale]}
-              duration={movie.duration[locale]}
-              synopsis={movie.synopsis[locale].join('\n')}
-              title={movie.title[locale]}
-              locale={locale}
-              key={i}
-            />
-          ))}
-          {/* <MovieCard imgSrc={banner.src} /> */}
+          {category === 'international'
+            ? movies.international.map((movie, i) => (
+                <MovieCard
+                  key={i}
+                  imgSrc={movie.poster?.src}
+                  author={movie.author[locale]}
+                  duration={movie.duration[locale]}
+                  synopsis={movie.synopsis[locale].join('\n')}
+                  title={movie.title[locale]}
+                  locale={locale}
+                />
+              ))
+            : israeli2027.map((movie) => (
+                <MovieCard
+                  key={movie.slug}
+                  imgSrc={movie.poster}
+              titles={movie.title}
+                  author={movie.author[locale]}
+                  duration={movie.duration}
+                  synopsis={movie.synopsis[locale]}
+                  title={movie.title[locale]}
+                  locale={locale}
+                />
+              ))}
         </div>
       </div>
     </div>

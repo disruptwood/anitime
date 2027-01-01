@@ -9,6 +9,7 @@ export default function MovieCard({
   duration,
   author,
   synopsis,
+  titles,
 }: {
   locale: Locale;
   imgSrc: string;
@@ -16,28 +17,44 @@ export default function MovieCard({
   duration: string;
   author: string;
   synopsis: string;
+  titles?: Record<Locale, string>;
 }) {
   const messages = getMessages(locale);
   return (
-    <div className={styles.root}>
+    <div className={titles ? `${styles.root} ${styles.festivalCard}` : styles.root}>
       <div className={styles.img}>
         <Image
           src={imgSrc}
           unoptimized
           fill
           alt=""
-          style={{ objectFit: 'contain', objectPosition: 'center' }}
+          style={{ objectFit: 'contain', objectPosition: titles ? 'center top' : 'center' }}
           loading="lazy"
         />
       </div>
       <div className={styles.right} style={locale === 'he' ? { direction: 'rtl' } : undefined}>
-        <div className={styles.title}>{title}</div>
+        <div className={styles.title}>
+          <span>{title}</span>
+          {titles && (['ru', 'en', 'he'] as const)
+            .filter((lang) => titles[lang] !== title)
+            .map((lang) => (
+              <span key={lang} lang={lang} dir="auto" className={styles.translation}>
+                {titles[lang]}
+              </span>
+            ))}
+        </div>
         <div className={styles.info}>
           <strong>
             {messages.movies.by} {author}
           </strong>
           <br />
-          <strong>{duration}</strong>
+          {titles && (
+            <>
+              <strong>{{ ru: 'Израиль', en: 'Israel', he: 'ישראל' }[locale]}</strong>
+              <br />
+            </>
+          )}
+          <strong dir="ltr">{duration}</strong>
           <br />
           <br />
           {synopsis}
